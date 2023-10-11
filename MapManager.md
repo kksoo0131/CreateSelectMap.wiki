@@ -35,40 +35,40 @@ Map을 생성하고 관리하는 Manager입니다.
 
 ### public
 
-- GenerateMapStructure
+- GenerateMapStructure()
   - 외부에서 MapManager를 통해 맵을 생성하고자 할때 호출됩니다.
   - 만약 이미 생성된 Map이 존재한다면 동작하지 않지 않습니다.
 
-- ClearMap
+- ClearMap()
   - 외부에서 더 이상 필요없어진 Map의 정보를 지우기위해 호출됩니다.
-  - ClearMap으로 Map이 null이 되면 GenerateMapStructure 메서드를 통해 새로운 Map을 생성할 수 있습니다
+  - ClearMap으로 Map이 null이 되면 GenerateMapStructure() 메서드를 통해 새로운 Map을 생성할 수 있습니다
 
 ### private
 
-- CheckDubugMap
+- CheckDubugMap()
   - 맵이 제대로 생성되는지 테스트하기위한 코드입니다.
   - 맵 List를 StringBuilder를 통해 문자열로 만들어 Debug.Log로 출력합니다
 
-- Init
+- Init()
   - 맵 생성시 가장 처음 호출되는 메서드 입니다.
   - 생성할 맵의 층 수 정보를 받아서 Map 리스트배열을 생성한 후 0층에 대한 정보를 생성합니다
 
-- RouteCountThisFloor
+- RouteCountThisFloor()
   - 이번층에 대한 정보를 바탕으로 다음층에 이동가능한 영역을 표시해서 int[]로 리턴합니다.
   - 이동 가능한 지역은 moveable 배열을 순회하며 판단합니다.
   - int[]에는 갈수 없는 지역은 0, 갈수있는 지역은 중첩에 따라 1, 2, 3으로 표시됩니다.
 
-- SelectRoute
+- SelectRoute()
   - RouteCountThisFloor에서 리턴해준 이동가능 배열의 정보를 바탕으로 각 location에서 이동할 지역을 선택해줍니다.
   - 이번층에서 활성화된 location들을 순회하여 각각의 location에서 연결할 다음층의 location을 생성합니다.
   - 다음층의 location이 Map에 어디에 저장되어 있는지 인덱스를 이번층의 LocationInfo.RouteIndexs에 저장하여 아래층에서 위층으로 접근할 수 있도록 해줍니다.
   - EventType을 결정해서 LocationInfo에 저장합니다.
 
-- CheckPos
+- CheckPos()
   - 2차원의 인덱스 범위를 벗어나지 않기 위한 메서드입니다.
   - 인덱스 범위를 벗어나면 false를 리턴합니다.
 
-- AddSelectList
+- AddSelectList()
   - SelectRoute에서 사용하는 메서드로 이동가능배열의 중첩도에 따라서 selectList를 채워줍니다.
   - 우선도가 높을수록 selectList에 해당 인덱스가 여러번들어가서 선택될 확률이 높아집니다.
 </details>
